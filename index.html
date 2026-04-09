@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Página de (seu nome)</title>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    /* CABEÇALHO */
+    header {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 48px 20px;
+    }
+
+    header h1 {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 18px;
+      color: #aab7c4;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    main {
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background-color: white;
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    section h2 {
+      color: #2c3e50;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    section p {
+      line-height: 1.7;
+      color: #555;
+    }
+
+    ul {
+      padding-left: 20px;
+      line-height: 2;
+      color: #555;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 8px;
+      color: #2980b9;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* RODAPÉ */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #999;
+      font-size: 14px;
+    }
+button {
+  margin-top: 16px;
+  background-color: #2c3e50;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1a252f;
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Leonardo</h1>
+    <p>Aprendendo a programar do zero 🚀</p>
+  </header>
+
+  <main>
+
+    <section>
+  <h2>Sobre mim</h2>
+
+  <img
+    src="https://via.placeholder.com/120"
+    alt="Minha foto"
+    style="border-radius: 50%; margin-bottom: 16px; display: block;"
+  />
+
+  <p>
+    Escreve aqui sobre você. De onde você é,
+    o que gosta, por que quer aprender a programar.
+  </p>
+
+  <button onclick="alert('Olá! Bem-vindo à minha página!')">
+    Me diz olá!
+  </button>
+</section>
+
+    <section>
+      <h2>Um link que eu gosto</h2>
+      <a href="https://www.instagram.com/leonaaardomarques/">Meu insta</a>
+    </section>
+<section>
+  <h2>Adivinhe o número</h2>
+  <p>Estou pensando em um número de 1 a 10. Qual é?</p>
+
+  <input type="number" id="palpite" placeholder="Digite seu palpite" min="1" max="10" />
+  <button onclick="verificar()">Tentar</button>
+
+  <p id="resultado"></p>
+</section>
+  </main>
+
+  <footer>
+    <p>Feito por Leo — minha primeira página web</p>
+  </footer>
+<script>
+  var numeroSecreto = Math.floor(Math.random() * 10) + 1;
+  var tentativas = 0;
+
+  function verificar() {
+    var palpite = Number(document.getElementById("palpite").value);
+    var resultado = document.getElementById("resultado");
+    tentativas = tentativas + 1;
+
+    if (palpite === numeroSecreto) {
+      resultado.textContent = "🎉 Acertou em " + tentativas + " tentativa(s)!";
+      resultado.style.color = "green";
+    } else if (palpite < numeroSecreto) {
+      resultado.textContent = "📈 Muito baixo! Tenta de novo.";
+      resultado.style.color = "#e67e22";
+    } else {
+      resultado.textContent = "📉 Muito alto! Tenta de novo.";
+      resultado.style.color = "#e67e22";
+    }
+  }
+</script>
+</body>
+</html>
